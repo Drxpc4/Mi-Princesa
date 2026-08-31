@@ -1,0 +1,1017 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    --morado: #9b7bea;
+    --morado-claro: #c8b7ff;
+    --fondo: #090611;
+    --fondo-2: #120c20;
+    --blanco: #f8f5ff;
+    --gris: #bdb5ca;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: var(--fondo);
+    color: var(--blanco);
+    font-family: "Montserrat", sans-serif;
+}
+
+
+/* =========================================
+   PANTALLAS
+========================================= */
+
+.pantalla {
+    display: none;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    position: relative;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(132, 82, 205, 0.18),
+            transparent 35%
+        ),
+        var(--fondo);
+
+    animation: aparecer 0.8s ease;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(155, 123, 234, 0.4) transparent;
+}
+
+.pantalla.activa {
+    display: flex;
+    flex-direction: column;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   CONTENIDO
+========================================= */
+
+.contenido {
+    width: min(850px, 90%);
+
+    margin: 0 auto;
+
+    padding: 60px 16px 80px;
+
+    text-align: center;
+
+    flex-shrink: 0;
+}
+
+.contenido.ancho {
+    width: min(950px, 92%);
+}
+
+.inicio-contenido {
+    width: min(800px, 90%);
+
+    min-height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    margin: auto;
+    padding: 40px 16px;
+
+    text-align: center;
+
+    position: relative;
+    z-index: 2;
+}
+
+.pregunta-contenido,
+.final-contenido {
+    width: min(800px, 90%);
+
+    margin: auto;
+    padding: 50px 16px;
+
+    text-align: center;
+
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =========================================
+   TIPOGRAFÍA
+========================================= */
+
+h1,
+h2,
+h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+h1 {
+    font-size: clamp(60px, 15vw, 150px);
+    letter-spacing: 3px;
+}
+
+h2 {
+    font-size: clamp(32px, 6vw, 65px);
+    line-height: 1.05;
+    margin-bottom: 30px;
+}
+
+h3 {
+    font-size: 28px;
+}
+
+.pequeno,
+.etiqueta {
+    color: var(--morado-claro);
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    font-weight: 600;
+}
+
+.intro {
+    color: var(--gris);
+
+    line-height: 1.9;
+
+    font-size: 16px;
+
+    margin: 30px auto;
+}
+
+.texto {
+    max-width: 720px;
+
+    margin: 0 auto 25px;
+
+    color: #ddd6e8;
+
+    line-height: 1.9;
+
+    font-size: 16px;
+    word-break: break-word;
+}
+
+.pequeño-texto {
+    font-size: 13px;
+}
+
+.artista {
+    color: var(--morado-claro);
+
+    margin-top: -20px;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   DETALLES
+========================================= */
+
+.linea {
+    width: 90px;
+
+    height: 1px;
+
+    background: var(--morado);
+
+    margin: 25px auto;
+}
+
+.separador {
+    color: var(--morado-claro);
+
+    font-size: 25px;
+
+    margin: 20px 0 35px;
+}
+
+
+/* =========================================
+   BOTONES
+========================================= */
+
+button {
+    border: none;
+
+    cursor: pointer;
+
+    font-family: "Montserrat", sans-serif;
+}
+
+.boton-principal {
+    padding: 16px 30px;
+
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #9b7bea,
+        #7650c9
+    );
+
+    color: white;
+
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    box-shadow:
+        0 0 30px rgba(143, 103, 231, 0.3);
+
+    transition: 0.3s;
+}
+
+.boton-principal:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 45px rgba(143, 103, 231, 0.5);
+}
+
+.boton-principal span {
+    margin-left: 8px;
+}
+
+.boton-secundario {
+    margin-top: 25px;
+
+    padding: 14px 25px;
+
+    background: transparent;
+
+    color: var(--morado-claro);
+
+    border: 1px solid rgba(180, 150, 255, 0.35);
+
+    border-radius: 40px;
+
+    transition: 0.3s;
+}
+
+.boton-secundario:hover {
+    background: rgba(155, 123, 234, 0.1);
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   CITA
+========================================= */
+
+.cita {
+    max-width: 650px;
+
+    margin: 40px auto;
+
+    padding: 30px;
+
+    border-left: 2px solid var(--morado);
+
+    color: var(--morado-claro);
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 28px;
+
+    font-style: italic;
+
+    word-break: break-word;
+}
+
+
+/* =========================================
+   TIMELINE
+========================================= */
+
+.timeline {
+    position: relative;
+
+    max-width: 700px;
+
+    margin: 60px auto;
+
+    text-align: left;
+}
+
+.timeline::before {
+    content: "";
+
+    position: absolute;
+
+    left: 85px;
+
+    top: 0;
+
+    bottom: 0;
+
+    width: 1px;
+
+    background: rgba(170, 140, 240, 0.3);
+}
+
+.evento {
+    display: flex;
+
+    gap: 40px;
+
+    margin-bottom: 45px;
+
+    position: relative;
+}
+
+.fecha {
+    width: 70px;
+
+    color: var(--morado-claro);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    padding-top: 7px;
+
+    text-align: right;
+
+    flex-shrink: 0;
+}
+
+.evento-texto {
+    padding-left: 25px;
+}
+
+.evento-texto p {
+    color: var(--gris);
+
+    margin-top: 5px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   LISTA DE COSAS QUE AMO
+========================================= */
+
+.lista-amor {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    max-width: 700px;
+
+    margin: 40px auto;
+}
+
+.lista-amor span {
+    padding: 12px 18px;
+
+    border: 1px solid rgba(190, 160, 255, 0.22);
+
+    border-radius: 30px;
+
+    color: #ddd4f0;
+
+    background: rgba(155, 123, 234, 0.05);
+
+    transition: 0.3s;
+}
+
+.lista-amor span:hover {
+    transform: translateY(-4px);
+
+    border-color: var(--morado);
+}
+
+
+/* =========================================
+   VINILO
+========================================= */
+
+.vinilo {
+    width: 180px;
+
+    height: 180px;
+
+    margin: 35px auto;
+
+    border-radius: 50%;
+
+    background:
+        repeating-radial-gradient(
+            circle,
+            #16121d 0px,
+            #16121d 3px,
+            #24202d 4px,
+            #16121d 6px
+        );
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-shadow:
+        0 0 50px rgba(155, 123, 234, 0.25);
+
+    animation: girar 8s linear infinite;
+
+    flex-shrink: 0;
+}
+
+.vinilo-centro {
+    width: 55px;
+
+    height: 55px;
+
+    border-radius: 50%;
+
+    background: var(--morado);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 22px;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+audio {
+    width: min(400px, 100%);
+    max-width: 100%;
+}
+
+
+/* =========================================
+   CARTA
+========================================= */
+
+.carta-contenido {
+    padding-bottom: 100px;
+}
+
+.carta {
+    max-width: 700px;
+
+    margin: 40px auto;
+
+    padding: 45px;
+
+    text-align: left;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(155, 123, 234, 0.08),
+            rgba(255, 255, 255, 0.02)
+        );
+
+    border: 1px solid rgba(190, 160, 255, 0.16);
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 20px 80px rgba(0, 0, 0, 0.3);
+}
+
+.carta p {
+    color: #ded7e8;
+
+    line-height: 1.9;
+
+    margin-bottom: 24px;
+}
+
+.firma {
+    color: var(--morado-claro) !important;
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 27px;
+
+    text-align: right;
+
+    margin-top: 40px;
+}
+
+
+/* =========================================
+   PREGUNTA
+========================================= */
+
+.pregunta {
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(130, 77, 220, 0.28),
+            transparent 50%
+        ),
+        #08050d;
+}
+
+.pregunta-texto {
+    color: #d6cedf;
+
+    line-height: 1.8;
+
+    margin: 10px auto;
+
+    max-width: 600px;
+}
+
+.pregunta-grande {
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: clamp(36px, 8vw, 75px);
+
+    color: white;
+
+    margin: 35px 0;
+}
+
+.botones {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 15px;
+
+    width: 100%;
+
+    position: relative;
+}
+
+.boton-si {
+    padding: 16px 30px;
+
+    border-radius: 50px;
+
+    background: rgba(155, 123, 234, 0.12);
+
+    border: 1px solid rgba(190, 160, 255, 0.35);
+
+    color: white;
+
+    font-weight: 500;
+
+    transition: 0.3s;
+
+    width: min(400px, 100%);
+}
+
+.boton-si:hover {
+    background: rgba(155, 123, 234, 0.3);
+
+    transform: scale(1.04);
+}
+
+.boton-no {
+    padding: 16px 30px;
+
+    border-radius: 50px;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    color: var(--gris);
+
+    font-weight: 500;
+
+    transition: top 0.2s ease, left 0.2s ease;
+
+    width: min(400px, 100%);
+
+    z-index: 100;
+}
+
+
+/* =========================================
+   FINAL
+========================================= */
+
+.final {
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(132, 80, 220, 0.32),
+            transparent 55%
+        ),
+        #08050d;
+}
+
+.final h1 {
+    font-size: clamp(50px, 12vw, 120px);
+}
+
+.final h2 {
+    font-size: clamp(30px, 6vw, 60px);
+}
+
+.contador-titulo {
+    color: var(--gris);
+
+    margin-top: 35px;
+
+    margin-bottom: 20px;
+}
+
+.contador {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 25px;
+
+    flex-wrap: wrap;
+
+    margin: 20px auto 40px;
+
+    width: 100%;
+}
+
+.contador div {
+    min-width: 100px;
+
+    padding: 20px 15px;
+
+    border: 1px solid rgba(190, 160, 255, 0.18);
+
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.contador strong {
+    display: block;
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 42px;
+
+    color: var(--morado-claro);
+}
+
+.contador span {
+    color: var(--gris);
+
+    font-size: 11px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+}
+
+.frase-final {
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 25px;
+
+    font-style: italic;
+
+    color: #d5c9e8;
+
+    max-width: 600px;
+
+    margin: auto;
+}
+
+
+/* =========================================
+   CORAZONES
+========================================= */
+
+.corazon {
+    position: fixed;
+
+    color: var(--morado-claro);
+
+    font-size: 20px;
+
+    pointer-events: none;
+
+    animation: subir 4s linear forwards;
+
+    z-index: 10;
+}
+
+@keyframes subir {
+
+    0% {
+        transform: translateY(0) scale(1);
+
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100vh) scale(1.5);
+
+        opacity: 0;
+    }
+
+}
+
+
+/* =========================================
+   ESTRELLAS
+========================================= */
+
+.estrellas {
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(255, 255, 255, 0.5) 1px,
+            transparent 1px
+        );
+
+    background-size: 80px 80px;
+
+    opacity: 0.15;
+}
+
+
+/* =========================================
+   RESPONSIVE — CELULAR
+========================================= */
+
+@media (max-width: 600px) {
+
+    .contenido {
+        width: 100%;
+
+        padding: 40px 20px 70px;
+    }
+
+    .contenido.ancho {
+        width: 100%;
+
+        padding: 40px 16px 70px;
+    }
+
+    .inicio-contenido,
+    .pregunta-contenido,
+    .final-contenido {
+        width: 100%;
+
+        padding: 35px 20px;
+    }
+
+    h1 {
+        font-size: clamp(52px, 18vw, 90px);
+    }
+
+    h2 {
+        font-size: clamp(30px, 9vw, 48px);
+
+        line-height: 1.1;
+    }
+
+    .pequeno,
+    .etiqueta {
+        letter-spacing: 2px;
+        font-size: 10px;
+    }
+
+    .texto {
+        font-size: 15px;
+
+        line-height: 1.75;
+    }
+
+    .cita {
+        font-size: 22px;
+
+        padding: 20px 15px;
+
+        margin: 30px 0;
+    }
+
+
+    /* Timeline */
+
+    .timeline {
+        margin: 40px auto;
+    }
+
+    .timeline::before {
+        left: 48px;
+    }
+
+    .evento {
+        gap: 12px;
+
+        margin-bottom: 35px;
+    }
+
+    .fecha {
+        width: 40px;
+
+        font-size: 9px;
+
+        letter-spacing: 0px;
+    }
+
+    .evento-texto {
+        padding-left: 12px;
+    }
+
+    .evento-texto h3 {
+        font-size: 20px;
+    }
+
+    .evento-texto p {
+        font-size: 14px;
+    }
+
+
+    /* Lista Amor */
+
+    .lista-amor {
+        gap: 8px;
+
+        margin: 30px auto;
+    }
+
+    .lista-amor span {
+        padding: 10px 14px;
+
+        font-size: 13px;
+    }
+
+
+    /* Carta */
+
+    .carta {
+        padding: 24px 18px;
+
+        margin: 30px 0;
+
+        border-radius: 10px;
+    }
+
+    .carta p {
+        font-size: 15px;
+
+        line-height: 1.75;
+
+        margin-bottom: 18px;
+    }
+
+    .firma {
+        font-size: 24px;
+
+        margin-top: 30px;
+    }
+
+
+    /* Vinilo */
+
+    .vinilo {
+        width: 140px;
+
+        height: 140px;
+
+        margin: 25px auto;
+    }
+
+    .vinilo-centro {
+        width: 45px;
+
+        height: 45px;
+
+        font-size: 18px;
+    }
+
+
+    /* Contador */
+
+    .contador {
+        display: grid;
+
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 10px;
+
+        max-width: 280px;
+
+        margin: 20px auto 30px;
+    }
+
+    .contador div {
+        min-width: unset;
+
+        padding: 14px 10px;
+    }
+
+    .contador strong {
+        font-size: 32px;
+    }
+
+    .contador span {
+        font-size: 9px;
+    }
+
+
+    /* Botones */
+
+    .boton-principal {
+        width: 100%;
+
+        max-width: 320px;
+
+        padding: 15px 20px;
+
+        font-size: 14px;
+    }
+
+    .boton-secundario {
+        width: 100%;
+
+        max-width: 320px;
+
+        padding: 13px 18px;
+
+        font-size: 13px;
+    }
+
+    .boton-si {
+        width: 100%;
+
+        max-width: 320px;
+
+        padding: 15px 20px;
+
+        font-size: 14px;
+    }
+
+    .boton-no {
+        max-width: 320px;
+
+        padding: 15px 20px;
+
+        font-size: 14px;
+    }
+
+}
